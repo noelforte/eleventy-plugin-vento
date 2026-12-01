@@ -20,33 +20,45 @@ describe('Can print Eleventy data', { concurrent: true }, () => {
 	});
 });
 
-describe("Can include from Eleventy's `includes` directory", {
-	concurrent: true,
-}, () => {
-	const matrix = [
-		['Without data', 'without-data'],
-		['With data', 'with-data'],
-	];
+describe(
+	"Can include from Eleventy's `includes` directory",
+	{
+		concurrent: true,
+	},
+	() => {
+		const matrix = [
+			['Without data', 'without-data'],
+			['With data', 'with-data'],
+		];
 
-	test.for(matrix)('%s', async ([_label, slug], { expect }) => {
-		const result = testInstance.getBuildResultForUrl(`/include-handling/${slug}/`);
-		await expect(result?.content).toMatchFileSnapshot(`./__snapshots__/includes-${slug}.html.snap`);
-	});
-});
+		test.for(matrix)('%s', async ([_label, slug], { expect }) => {
+			const result = testInstance.getBuildResultForUrl(`/include-handling/${slug}/`);
+			await expect(result?.content).toMatchFileSnapshot(
+				`./__snapshots__/includes-${slug}.html.snap`
+			);
+		});
+	}
+);
 
-describe("Can use layouts from Eleventy's `layouts` directory", {
-	concurrent: true,
-}, () => {
-	const matrix = [
-		['Example 1', 'example-1'],
-		['Example 2', 'example-2'],
-	];
+describe(
+	"Can use layouts from Eleventy's `layouts` directory",
+	{
+		concurrent: true,
+	},
+	() => {
+		const matrix = [
+			['Example 1', 'example-1'],
+			['Example 2', 'example-2'],
+		];
 
-	test.for(matrix)('%s', async ([_label, slug], { expect }) => {
-		const result = testInstance.getBuildResultForUrl(`/layout-handling/${slug}/`);
-		await expect(result?.content).toMatchFileSnapshot(`./__snapshots__/layouts-${slug}.html.snap`);
-	});
-});
+		test.for(matrix)('%s', async ([_label, slug], { expect }) => {
+			const result = testInstance.getBuildResultForUrl(`/layout-handling/${slug}/`);
+			await expect(result?.content).toMatchFileSnapshot(
+				`./__snapshots__/layouts-${slug}.html.snap`
+			);
+		});
+	}
+);
 
 describe('Can process Eleventy permalink keys', { concurrent: true }, () => {
 	test('render a page at a nested permalink', async ({ expect }) => {
@@ -103,37 +115,45 @@ describe('Can run Vento filters', { concurrent: true }, () => {
 	});
 });
 
-describe('Can run Eleventy shortcodes as Vento tags', {
-	concurrent: true,
-}, () => {
-	const matrix = [
-		['single shortcodes', 'single'],
-		['single shortcodes with filters', 'single-filters'],
-		['paired shortcodes', 'paired'],
-		['paired shortcodes with filters', 'paired-filters'],
-		['nested shortcodes with adjacent content', 'paired-nested'],
-	];
+describe(
+	'Can run Eleventy shortcodes as Vento tags',
+	{
+		concurrent: true,
+	},
+	() => {
+		const matrix = [
+			['single shortcodes', 'single'],
+			['single shortcodes with filters', 'single-filters'],
+			['paired shortcodes', 'paired'],
+			['paired shortcodes with filters', 'paired-filters'],
+			['nested shortcodes with adjacent content', 'paired-nested'],
+		];
 
-	test.for(matrix)('run %s', async ([_label, slug], { expect }) => {
-		const result = testInstance.getBuildResultForUrl(`/shortcodes/${slug}/`);
-		await expect(result?.content).toMatchFileSnapshot(
-			`./__snapshots__/shortcodes-${slug}.html.snap`
-		);
-	});
-});
+		test.for(matrix)('run %s', async ([_label, slug], { expect }) => {
+			const result = testInstance.getBuildResultForUrl(`/shortcodes/${slug}/`);
+			await expect(result?.content).toMatchFileSnapshot(
+				`./__snapshots__/shortcodes-${slug}.html.snap`
+			);
+		});
+	}
+);
 
-describe('Can access collection data within templates', {
-	concurrent: true,
-}, () => {
-	const matrix = [
-		['Iterate through collection data', 'iterate'],
-		['Access an individual collection item', 'access'],
-	];
+describe(
+	'Can access collection data within templates',
+	{
+		concurrent: true,
+	},
+	() => {
+		const matrix = [
+			['Iterate through collection data', 'iterate'],
+			['Access an individual collection item', 'access'],
+		];
 
-	test.for(matrix)('%s', async ([_label, slug], { expect }) => {
-		const result = testInstance.getBuildResultForUrl(`/collections/${slug}/`);
-		await expect(result?.content).toMatchFileSnapshot(
-			`./__snapshots__/collections-${slug}.html.snap`
-		);
-	});
-});
+		test.for(matrix)('%s', async ([_label, slug], { expect }) => {
+			const result = testInstance.getBuildResultForUrl(`/collections/${slug}/`);
+			await expect(result?.content).toMatchFileSnapshot(
+				`./__snapshots__/collections-${slug}.html.snap`
+			);
+		});
+	}
+);

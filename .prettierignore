@@ -1,0 +1,4 @@
+tests/_results/
+pnpm-lock.yaml
+CHANGELOG.md
+.github/**/*.yml

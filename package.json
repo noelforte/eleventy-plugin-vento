@@ -41,11 +41,17 @@
 	},
 	"devDependencies": {
 		"@11ty/eleventy": "4.0.0-alpha.10",
-		"@biomejs/biome": "2.6.9",
 		"@changesets/cli": "3.0.3",
-		"@types/node": "24.19.4",
-		"knip": "6.48.0",
+		"@eslint/js": "10.0.1",
+		"@types/node": "24.19.2",
+		"eslint-config-prettier": "10.1.9",
+		"eslint-plugin-unicorn": "80.0.0",
+		"eslint": "10.16.0",
+		"globals": "17.14.0",
+		"knip": "6.47.0",
+		"prettier": "3.10.1",
 		"tsdown": "0.23.7",
+		"typescript-eslint": "8.74.0",
 		"typescript": "6.0.3",
 		"vitest": "5.1.1"
 	}
