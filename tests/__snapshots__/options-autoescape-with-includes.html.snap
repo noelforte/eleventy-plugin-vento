@@ -1,0 +1,9 @@
+
+Raw: &lt;h1&gt;Hello world!&lt;h1&gt;
+
+Unescaped: <h1>Hello world!<h1>
+
+Included template partial ---
+This content is included as a partial.
+
+---
