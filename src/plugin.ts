@@ -11,26 +11,31 @@ import autotrimPlugin, { defaultTags as autotrimDefaultTags } from 'ventojs/plug
 import { createVentoEngine } from './engine.js';
 import type { UserConfig } from './types/eleventy.js';
 import type { PluginOptions } from './types/options.js';
-import { debug } from './utils/logging.js';
+import { debug, warn } from './utils/logging.js';
 
-export function VentoPlugin(eleventyConfig: UserConfig, userOptions?: Partial<PluginOptions>) {
+export function VentoPlugin(eleventyConfig: UserConfig, userOptions: Partial<PluginOptions> = {}) {
 	debug.main('Initializing eleventy-plugin-vento');
 	eleventyConfig.versionCheck('>=3.0.0');
 
 	const options: PluginOptions = {
 		// Define defaults
-		autotrim: false,
-		plugins: [],
-		filters: true,
-		shortcodes: true,
-		pairedShortcodes: true,
+		autotrim: userOptions.autotrim ?? false,
+		plugins: userOptions.plugins ?? [],
+		filters: userOptions.filters ?? true,
+		shortcodes: userOptions.shortcodes ?? true,
+		pairedShortcodes: userOptions.pairedShortcodes ?? true,
 		ventoOptions: {
 			includes: eleventyConfig.directories.includes,
+			...userOptions.ventoOptions,
 		},
-
-		// Merge in user-provided options
-		...userOptions,
 	};
+
+	if (userOptions.ventoOptions?.includes) {
+		warn(
+			"Passing 'includes' as an option to eleventy-plugin-vento is deprecated and will be removed in a future release.",
+			"To change includes directories, use Eleventy's Configuration API."
+		);
+	}
 
 	debug.main('Merged default and user config: %O', options);
 
