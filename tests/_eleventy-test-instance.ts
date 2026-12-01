@@ -4,7 +4,6 @@ import path from 'node:path';
 import Eleventy from '@11ty/eleventy';
 
 import { VentoPlugin } from '../src/plugin.js';
-import type { UserConfig } from '../src/types/eleventy.js';
 import type { PluginOptions } from '../src/types/options.js';
 
 interface JsonResult {
@@ -35,7 +34,7 @@ class EleventyTest extends Eleventy {
 
 			configPath: fs.existsSync(maybeConfigPath) ? maybeConfigPath : undefined,
 
-			config(eleventyConfig: UserConfig) {
+			config(eleventyConfig) {
 				eleventyConfig.addPlugin(VentoPlugin, options?.pluginOptions);
 			},
 		});
