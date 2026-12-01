@@ -8,29 +8,29 @@ import path from 'node:path';
 
 import autotrimPlugin, { defaultTags as autotrimDefaultTags } from 'ventojs/plugins/auto_trim.js';
 
+import type { UserConfig } from '@11ty/eleventy';
 import { createVentoEngine } from './engine.js';
-import type { UserConfig } from './types/eleventy.js';
 import type { PluginOptions } from './types/options.js';
 import { debug, warn } from './utils/logging.js';
 
-export function VentoPlugin(eleventyConfig: UserConfig, userOptions: Partial<PluginOptions> = {}) {
+export function VentoPlugin($config: UserConfig, $options: Partial<PluginOptions> = {}) {
 	debug.main('Initializing eleventy-plugin-vento');
-	eleventyConfig.versionCheck('>=3.0.0');
+	$config.versionCheck('>=3.0.0');
 
 	const options: PluginOptions = {
 		// Define defaults
-		autotrim: userOptions.autotrim ?? false,
-		plugins: userOptions.plugins ?? [],
-		filters: userOptions.filters ?? true,
-		shortcodes: userOptions.shortcodes ?? true,
-		pairedShortcodes: userOptions.pairedShortcodes ?? true,
+		autotrim: $options.autotrim ?? false,
+		plugins: $options.plugins ?? [],
+		filters: $options.filters ?? true,
+		shortcodes: $options.shortcodes ?? true,
+		pairedShortcodes: $options.pairedShortcodes ?? true,
 		ventoOptions: {
-			includes: eleventyConfig.directories.includes,
-			...userOptions.ventoOptions,
+			includes: $config.directories.includes,
+			...$options.ventoOptions,
 		},
 	};
 
-	if (userOptions.ventoOptions?.includes) {
+	if ($options.ventoOptions?.includes) {
 		warn(
 			"Passing 'includes' as an option to eleventy-plugin-vento is deprecated and will be removed in a future release.",
 			"To change includes directories, use Eleventy's Configuration API."
@@ -40,13 +40,13 @@ export function VentoPlugin(eleventyConfig: UserConfig, userOptions: Partial<Plu
 	debug.main('Merged default and user config: %O', options);
 
 	// Get list of filters, shortcodes and paired shortcodes
-	const filters = eleventyConfig.getFilters();
+	const filters = $config.getFilters();
 	debug.main('Reading filters from Eleventy: %o', filters);
 
-	const shortcodes = eleventyConfig.getShortcodes();
+	const shortcodes = $config.getShortcodes();
 	debug.main('Reading shortcodes from Eleventy: %o', shortcodes);
 
-	const pairedShortcodes = eleventyConfig.getPairedShortcodes();
+	const pairedShortcodes = $config.getPairedShortcodes();
 	debug.main('Reading paired shortcodes from Eleventy: %o', pairedShortcodes);
 
 	// Add autotrim plugin if enabled
@@ -98,15 +98,15 @@ export function VentoPlugin(eleventyConfig: UserConfig, userOptions: Partial<Plu
 
 	// Handle emptying the cache when files are updated
 	debug.main('Adding Vento cache handler for eleventy.beforeWatch event');
-	eleventyConfig.on('eleventy.beforeWatch', engine.removeCachedItems);
+	$config.on('eleventy.beforeWatch', engine.removeCachedItems);
 
 	// Add vto as a template format
 	debug.main('Registering .vto as a template format');
-	eleventyConfig.addTemplateFormats('vto');
+	$config.addTemplateFormats('vto');
 
 	// Add extension handling
 	debug.main('Registering .vto extension with eleventy');
-	eleventyConfig.addExtension('vto', {
+	$config.addExtension('vto', {
 		outputFileExtension: 'html',
 		read: true,
 
