@@ -1,5 +1,11 @@
 # eleventy-plugin-vento
 
+## 7.0.3
+
+### Patch Changes
+
+- 7c76502: Pick plugin config options directly from the user options object and apply nested vento options at the appropriate level to prevent wiping out the defaults. (fixes #736)
+
 ## 7.0.2
 
 ### Patch Changes
