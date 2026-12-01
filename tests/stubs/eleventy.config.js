@@ -5,9 +5,9 @@ export const config = {
 };
 
 /**
- * @import UserConfig from '@11ty/eleventy/UserConfig'
- * @param {UserConfig} eleventyConfig
- */
+@import UserConfig from '@11ty/eleventy/UserConfig'
+@param {UserConfig} eleventyConfig
+*/
 export default function eleventy(eleventyConfig) {
 	// Global data
 	eleventyConfig.addGlobalData('listTypes', () => listTypes);

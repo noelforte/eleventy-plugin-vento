@@ -76,8 +76,8 @@ export class EleventyVentoError extends Error {
 }
 
 /**
- * Converts a code string to an array of lines
- */
+Converts a code string to an array of lines
+*/
 function codeToLines(code: string) {
 	const doubleLines = code.split(LINE_TERMINATOR);
 	const lines = [];
@@ -88,8 +88,8 @@ function codeToLines(code: string) {
 }
 
 /**
- * Identifies the line/column location from a character index
- */
+Identifies the line/column location from a character index
+*/
 function locateInCode(lines: string[], position: number) {
 	if (position < 0) {
 		return [1, 1];

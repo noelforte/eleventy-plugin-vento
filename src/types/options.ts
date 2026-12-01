@@ -7,42 +7,42 @@ import type { AnyString } from './utilities.js';
 
 export interface PluginOptions {
 	/**
-	 * An array of Vento plugins
-	 */
+	An array of Vento plugins
+	*/
 	plugins: Plugin[];
 	/**
-	 * Enables Vento's autotrim plugin.
-	 * @example
-	 * // Set to an array of tags
-	 * autotrim: ['tag1', 'tag2']
-	 * @example
-	 * // Use Vento's defaults and Eleventy paired shortcodes
-	 * // Setting `true` is functionally equivalent to both
-	 * // `@vento` and `@11ty` being present
-	 * autotrim: ['@vento', '@11ty']
-	 * autotrim: true
-	 */
+	Enables Vento's autotrim plugin.
+	@example
+	// Set to an array of tags
+	autotrim: ['tag1', 'tag2']
+	@example
+	// Use Vento's defaults and Eleventy paired shortcodes
+	// Setting `true` is functionally equivalent to both
+	// `@vento` and `@11ty` being present
+	autotrim: ['@vento', '@11ty']
+	autotrim: true
+	*/
 	autotrim: ('@11ty' | '@vento' | AnyString)[] | boolean;
 	/**
-	 * Enable use of Eleventy filters
-	 */
+	Enable use of Eleventy filters
+	*/
 	filters: boolean;
 	/**
-	 * Enable use of Eleventy shortcodes
-	 */
+	Enable use of Eleventy shortcodes
+	*/
 	shortcodes: boolean;
 	/**
-	 * Enable use of Eleventy paired shortcodes
-	 */
+	Enable use of Eleventy paired shortcodes
+	*/
 	pairedShortcodes: boolean;
 	/**
-	 * A Vento configuration object.
-	 * @see {@link https://vento.js.org/configuration/}
-	 * @default
-	 * {
-	 *   // Defaults to Eleventy's own `includes` directory
-	 *   includes: eleventyConfig.directories.includes
-	 * }
-	 */
+	A Vento configuration object.
+	@see {@link https://vento.js.org/configuration/}
+	@default
+	{
+	  // Defaults to Eleventy's own `includes` directory
+	  includes: eleventyConfig.directories.includes
+	}
+	*/
 	ventoOptions: ventojs.Options;
 }

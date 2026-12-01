@@ -16,8 +16,8 @@ export function createVentoEngine(options: VentoOptions) {
 	const env = ventojs(options);
 
 	/**
-	 * Load plugins into Vento environment
-	 */
+	Load plugins into Vento environment
+	*/
 	function loadPlugins(plugins: Plugin[]) {
 		for (const plugin of plugins) {
 			env.use(plugin);
@@ -25,8 +25,8 @@ export function createVentoEngine(options: VentoOptions) {
 	}
 
 	/**
-	 * Load filters into Vento environment
-	 */
+	Load filters into Vento environment
+	*/
 	function loadFilters(filters: EleventyFunctionMap) {
 		for (const [name, fn] of Object.entries(filters)) {
 			env.filters[name] = function (...args) {
@@ -37,8 +37,8 @@ export function createVentoEngine(options: VentoOptions) {
 	}
 
 	/**
-	 * Load shortcodes (tags) into Vento environment
-	 */
+	Load shortcodes (tags) into Vento environment
+	*/
 	function loadShortcodes(group: EleventyTagInfo['group'], shortcodes: EleventyFunctionMap) {
 		if (!(env.utils.eleventyFunctions instanceof Map)) {
 			env.utils.eleventyFunctions = new Map();
@@ -54,8 +54,8 @@ export function createVentoEngine(options: VentoOptions) {
 	}
 
 	/**
-	 * Clear one or more items from Vento's cache
-	 */
+	Clear one or more items from Vento's cache
+	*/
 	function removeCachedItems(items: string[]) {
 		for (let item of items) {
 			item = path.normalize(item);
@@ -65,9 +65,9 @@ export function createVentoEngine(options: VentoOptions) {
 	}
 
 	/**
-	 * Given a source string and file, compile or get a cached template function,
-	 * then produce an Eleventy render function for it and return it.
-	 */
+	Given a source string and file, compile or get a cached template function,
+	then produce an Eleventy render function for it and return it.
+	*/
 	async function getRenderFunction(source: string, file: string, options?: { cache: boolean }) {
 		debug.main('Getting render function for `%s`', file);
 
