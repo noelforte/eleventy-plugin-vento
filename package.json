@@ -44,7 +44,7 @@
 		"@changesets/cli": "3.1.0",
 		"@eslint/js": "10.0.1",
 		"@types/node": "26.6.11",
-		"eslint-config-prettier": "10.1.9",
+		"eslint-config-prettier": "10.2.0",
 		"eslint-plugin-unicorn": "80.0.0",
 		"eslint": "10.16.0",
 		"globals": "17.15.0",
