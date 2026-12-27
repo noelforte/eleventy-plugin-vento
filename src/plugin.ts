@@ -55,15 +55,13 @@ export function VentoPlugin($config: UserConfig, $options: Partial<PluginOptions
 
 		const tagSet: Set<string> = new Set(options.autotrim === true ? defaults : options.autotrim);
 
-		if (tagSet.has('@vento')) {
-			tagSet.delete('@vento');
+		if (tagSet.delete('@vento')) {
 			for (const name of autotrimDefaultTags) {
 				tagSet.add(name);
 			}
 		}
 
-		if (tagSet.has('@11ty')) {
-			tagSet.delete('@11ty');
+		if (tagSet.delete('@11ty')) {
 			for (const name in pairedShortcodes) {
 				tagSet.add(name);
 			}

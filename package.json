@@ -45,7 +45,7 @@
 		"@eslint/js": "10.0.1",
 		"@types/node": "26.6.12",
 		"eslint-config-prettier": "10.2.0",
-		"eslint-plugin-unicorn": "80.0.0",
+		"eslint-plugin-unicorn": "81.0.2",
 		"eslint": "10.17.0",
 		"globals": "17.15.1",
 		"knip": "6.57.0",
