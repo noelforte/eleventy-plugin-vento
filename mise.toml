@@ -1,6 +1,6 @@
 [tools]
 node = "26.15.1"
-pnpm = "12.30.1"
+pnpm = "12.31.0"
 
 [env]
 _.path = "node_modules/.bin"
