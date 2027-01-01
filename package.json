@@ -50,7 +50,7 @@
 		"globals": "17.15.1",
 		"knip": "6.58.0",
 		"prettier": "3.10.3",
-		"tsdown": "0.23.12",
+		"tsdown": "0.23.13",
 		"typescript-eslint": "8.77.0",
 		"typescript": "6.0.3",
 		"vitest": "5.1.2"
